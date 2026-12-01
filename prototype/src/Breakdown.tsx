@@ -20,6 +20,8 @@ type Module = {
   northStar: string
   guardrail: string
   note?: string
+  perCustomer: string
+  perTxn: string
 }
 
 const I = {
@@ -41,6 +43,8 @@ const MODULES: Module[] = [
     rivals: 'Wise for FX and transfers, Monzo and Starling in the UK, N26 in Europe, every high-street bank.',
     northStar: 'Customers who use Revolut as their main account (salary in, monthly spend)',
     guardrail: 'Failed or declined card payments',
+    perCustomer: '~$31 a year',
+    perTxn: 'Card payment: ~$0.10 on a $50 debit payment (EU/UK debit interchange is capped at 0.2%). Exchange: free up to your plan’s monthly limit, then a fair-usage fee (about 1% on the free plan), so ~$1 on $100.',
   },
   {
     id: 'plans', side: 'left', row: 1, title: 'Plans', stat: '$936m', statLabel: 'subscriptions, +67%: fastest growing', icon: I.star,
@@ -50,6 +54,8 @@ const MODULES: Module[] = [
     northStar: 'Paid subscribers still active after 90 days',
     guardrail: 'Cancellations and complaints about auto-renewal',
     note: 'Risk: perks cost money, and people cancel when they stop using them.',
+    perCustomer: '~$14 a year across all customers',
+    perTxn: 'Not per transaction: a flat fee per paying member, from Plus up to Ultra at £60 a month in the UK.',
   },
   {
     id: 'wealth', side: 'left', row: 2, title: 'Wealth', stat: '$876m', statLabel: 'stocks, crypto, savings, +31%', icon: I.chart,
@@ -58,6 +64,8 @@ const MODULES: Module[] = [
     rivals: 'Trading 212, eToro, Coinbase, bank investment apps.',
     northStar: 'Customers who invest every month',
     guardrail: 'Losses from complex products for beginners (complaints, regulator flags)',
+    perCustomer: '~$13 a year',
+    perTxn: 'A trading fee or spread on each trade, plus FX when you buy foreign stocks. Free trades are limited by plan.',
   },
   {
     id: 'credit', side: 'left', row: 3, title: 'Credit', stat: 'Next bet', statLabel: 'part of $1.3bn interest income', icon: I.loan,
@@ -67,6 +75,8 @@ const MODULES: Module[] = [
     northStar: 'Loan volume repaid on time',
     guardrail: 'Default rate',
     note: 'Becoming a full bank (UK in March 2026, Mexico, US application) is what unlocks lending at scale.',
+    perCustomer: '~$19 a year (all interest income, deposits included)',
+    perTxn: 'Interest over the life of a loan, not per transaction.',
   },
   {
     id: 'lifestyle', side: 'right', row: 0, title: 'Lifestyle', stat: '~$340m', statLabel: '“other” revenue, +73%', icon: I.plane,
@@ -76,6 +86,8 @@ const MODULES: Module[] = [
     northStar: 'Monthly users of a lifestyle feature',
     guardrail: 'Core banking speed and reliability (the super app mustn’t get slower)',
     note: 'The “super app” layer: reasons to open Revolut even when you’re not paying.',
+    perCustomer: '~$5 a year',
+    perTxn: 'A commission on each booking or mobile plan sold.',
   },
   {
     id: 'business', side: 'right', row: 1, title: 'Business', stat: '16%', statLabel: 'of income, 767K customers (+33%)', icon: I.briefcase,
@@ -85,6 +97,8 @@ const MODULES: Module[] = [
     northStar: 'Businesses that run payroll or take payments through Revolut each month',
     guardrail: 'Payment success rate at checkout',
     note: 'My edge: I’ve shipped Apple Pay, Google Pay, Pix and UPI at Juspay.',
+    perCustomer: '~$1,250 a year per business customer',
+    perTxn: 'Plan fees, plus a fee on each card or checkout payment taken (acquiring).',
   },
   {
     id: 'under18', side: 'right', row: 2, title: 'Revolut <18', stat: '6–17', statLabel: 'year olds, controlled by parents', icon: I.kid,
@@ -93,6 +107,8 @@ const MODULES: Module[] = [
     rivals: 'GoHenry, bank junior accounts.',
     northStar: 'Teens who move to a full account at 18',
     guardrail: 'Parent complaints and child safety incidents',
+    perCustomer: 'Close to $0 directly',
+    perTxn: 'Like a normal account: interchange on card spending, but small amounts.',
   },
   {
     id: 'trust', side: 'right', row: 3, title: 'Trust & safety', stat: 'Under it all', statLabel: 'fraud, AML, KYC, scam warnings', icon: I.shield,
@@ -102,6 +118,8 @@ const MODULES: Module[] = [
     northStar: 'Money lost to scams per £1m sent',
     guardrail: 'Genuine customers wrongly blocked',
     note: 'Where my two projects sit: locked-out customers (tracker) and fraud rules (SQL).',
+    perCustomer: 'A cost, not income',
+    perTxn: 'Every check costs money; a stopped scam saves the refund.',
   },
 ]
 
@@ -202,6 +220,10 @@ export default function Breakdown() {
             <p>{m.stat} · {m.statLabel}</p>
           </div>
         </div>
+        <div className="bd-money">
+          <div><small>Earned per customer</small><b>{m.perCustomer}</b></div>
+          <div><small>Earned per transaction</small><p>{m.perTxn}</p></div>
+        </div>
         <div className="bd-grid">
           <div>
             <h3>What’s in it</h3>
@@ -223,7 +245,23 @@ export default function Breakdown() {
       </section>
 
       <section className="hub-story">
-        <h2>The business model in one line</h2>
+        <h2>What Revolut earns per customer</h2>
+        <p className="bd-model">
+          <b>About $88 per customer a year</b> ($6.0bn ÷ 68.3m customers), or roughly $7 a month. Split by where it comes from:
+        </p>
+        <div className="bd-unit">
+          {[['Card payments', 19], ['Interest', 19], ['Subscriptions', 13.7], ['Wealth', 12.8], ['FX', 11.7], ['Other', 5]].map(([l, v]) => (
+            <div key={l as string} className="bd-unit-row">
+              <span>{l}</span>
+              <span className="bd-unit-track"><i style={{ width: `${((v as number) / 19) * 100}%` }} /></span>
+              <b>${v}</b>
+            </div>
+          ))}
+        </div>
+        <p className="hub-foot">
+          Rough maths: each 2025 revenue line divided by 68.3m retail customers. Business revenue sits inside these lines too, so the per-customer figures are a little high. Per-transaction examples use public fee rules (EU/UK interchange cap) and plan pricing; check them in the app before quoting.
+        </p>
+        <h2 className="bd-gap">The business model in one line</h2>
         <p className="bd-model">
           A free account with cheap FX brings people in. Card spending and deposits earn quietly. Paid plans, wealth and credit earn the most from the most engaged users. 76% of revenue is fees, so Revolut depends less on interest rates than a normal bank.
         </p>

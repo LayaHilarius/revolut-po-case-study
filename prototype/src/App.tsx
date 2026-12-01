@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Hub from './Hub'
 import Tracker from './Tracker'
 import Fraud from './Fraud'
+import Breakdown from './Breakdown'
 
 export default function App() {
   const [hash, setHash] = useState(window.location.hash)
@@ -15,5 +16,6 @@ export default function App() {
   }, [])
   if (hash.startsWith('#/fraud')) return <Fraud />
   if (hash.startsWith('#/tracker')) return <Tracker />
+  if (hash.startsWith('#/revolut')) return <Breakdown />
   return <Hub />
 }

@@ -128,3 +128,59 @@
   .hub-path { stroke-dashoffset: 0; }
   .hub-dot { display: none; }
 }
+
+/* Product breakdown page */
+.hub-crumbs { max-width: 1000px; margin: 0 auto; font-size: 14px; }
+.hub-links { margin-top: 14px; font-size: 14px; }
+.hub-stage.bd .hub-card { padding: 11px 12px; gap: 10px; }
+.hub-stage.bd .hc-stat { font-size: 19px; margin-top: 2px; }
+.hub-stage.bd .hc-line { font-size: 12px; }
+.hub-card.b0 { top: 14.52%; }
+.hub-card.b1 { top: 38.23%; }
+.hub-card.b2 { top: 61.77%; }
+.hub-card.b3 { top: 85.48%; }
+.hub-card.active { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 0 3px var(--hub-glow); }
+.hub-card.active .hc-icon { background: linear-gradient(135deg, var(--hub-accent), var(--hub-accent-2)); }
+.hub-card.active .hc-icon svg { stroke: #fff; }
+.hub-path.on { stroke: var(--hub-glow); stroke-width: 2.5; }
+.bd-phone { cursor: default; }
+.bd-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; color: #fff; font-size: 9.5px; text-align: center; }
+.bd-actions span { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.bd-actions i { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.bd-tiles { margin-top: 10px; background: #fff; border-radius: 14px; padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.bd-tiles span { aspect-ratio: 1; border-radius: 10px; background: #eef2fe; display: grid; place-items: center; transition: background 0.2s; }
+.bd-tiles svg { width: 18px; height: 18px; fill: none; stroke: var(--hub-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bd-tiles span.on { background: linear-gradient(135deg, var(--hub-accent), var(--hub-accent-2)); }
+.bd-tiles span.on svg { stroke: #fff; }
+.bd-phone .hp-tap { margin-top: auto; }
+
+.bd-detail { max-width: 1000px; margin: 36px auto 0; background: var(--hub-card); color: var(--hub-card-text); border-radius: 20px; padding: 24px; scroll-margin: 24px; animation: hub-rise 0.35s ease both; }
+.bd-detail-head { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+.hc-icon.big { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--hub-accent), var(--hub-accent-2)); }
+.hc-icon.big svg { width: 24px; height: 24px; stroke: #fff; }
+.bd-detail h2 { margin: 0; font-size: 24px; letter-spacing: -0.4px; }
+.bd-detail-head p { margin: 2px 0 0; color: var(--hub-card-muted); font-size: 14px; }
+.bd-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; }
+.bd-grid h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--hub-card-muted); margin: 0 0 8px; }
+.bd-grid h3 + p, .bd-grid ul { margin: 0 0 16px; }
+.bd-grid p, .bd-grid li { font-size: 14.5px; line-height: 1.5; }
+.bd-grid ul { padding-left: 18px; }
+.bd-grid li { margin-bottom: 4px; }
+.bd-po { background: #f1f5fe; border-radius: 14px; padding: 14px; }
+.bd-po p { margin: 0 0 8px; }
+.bd-note { color: var(--hub-card-muted); font-size: 13.5px !important; border-top: 1px solid #dde4f5; padding-top: 8px; }
+.bd-model { color: var(--hub-text); font-size: 17px; line-height: 1.6; margin: 0; }
+
+@media (max-width: 900px) {
+  .bd-grid { grid-template-columns: 1fr; gap: 8px; }
+  .bd-detail { padding: 18px; }
+}
+.bd-phone { background: linear-gradient(180deg, #5b6cf0 0%, #4a5be0 37%, #f6f7fb 37%); }
+.bd-mix { background: #fff; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; }
+.bd-mix b { font-size: 11.5px; margin-bottom: 2px; }
+.bd-mix span { display: grid; grid-template-columns: 46px 1fr 28px; align-items: center; gap: 6px; }
+.bd-mix em { font-style: normal; color: var(--hub-card-muted); }
+.bd-mix i { display: block; height: 7px; border-radius: 4px; background: linear-gradient(90deg, var(--hub-accent), var(--hub-accent-2)); }
+.bd-mix small { text-align: right; font-weight: 600; font-size: 10px; }
+.bd-model + .hub-foot { margin-top: 16px; }
+@media (max-width: 900px) { .hub-phone.bd-phone { height: 540px; } }

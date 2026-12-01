@@ -87,6 +87,7 @@ export default function Hub() {
         <p className="hub-intro">
           Why Revolut customers leave 1-star reviews, a product to fix it, and fraud rules that block fewer good customers in the first place.
         </p>
+        <p className="hub-links"><a href="#/revolut">See Revolut broken down, module by module →</a></p>
       </header>
 
       <div className="hub-stage" aria-label="Case study map">
@@ -101,7 +102,7 @@ export default function Hub() {
             <g key={c.id}>
               <path id={`p-${c.id}`} d={pathFor(c)} className="hub-path" style={{ animationDelay: `${0.4 + i * 0.12}s` }} />
               <circle r="4" className="hub-dot">
-                <animateMotion dur="3.2s" begin={`${i * 0.5}s`} repeatCount="indefinite">
+                <animateMotion dur="3.2s" begin={`-${i * 0.5}s`} repeatCount="indefinite">
                   <mpath href={`#p-${c.id}`} />
                 </animateMotion>
               </circle>
